@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arthur Gon, cientista de dados</title>
+<meta name="description" content="Cientista de dados na InstaCarro, com Estatística na UFSCar: inferência, regressão, testes A/B, séries temporais, sobrevivência e bayesiana, entre outros. Nove projetos para abrir e mexer.">
+<link rel="canonical" href="https://arthurgoon.github.io/">
+<meta name="theme-color" content="#1c0f0c">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Arthur Gon">
+<meta property="og:title" content="Arthur Gon, cientista de dados">
+<meta property="og:description" content="Cientista de dados, com Estatística na UFSCar. Nove projetos de dados e IA para abrir e mexer.">
+<meta property="og:url" content="https://arthurgoon.github.io/">
+<meta property="og:image" content="https://arthurgoon.github.io/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O nome Arthur Gon em nove letras coloridas, cada uma feita das marcas de um projeto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fontes/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/texto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="modulepreload" href="principal.js">
+<link rel="modulepreload" href="comum.js">
+<link rel="modulepreload" href="dados.js">
+<link rel="modulepreload" href="palco.js">
+<link rel="modulepreload" href="pintor.js">
+<link rel="modulepreload" href="formas.js">
+<link rel="modulepreload" href="rede/rede.js">
+<link rel="modulepreload" href="mundos/abertura.js">
+<link rel="modulepreload" href="mundos/vigil.js">
+<link rel="modulepreload" href="mundos/safra.js">
+<link rel="modulepreload" href="mundos/sobrevida.js">
+<link rel="modulepreload" href="mundos/claimcheck.js">
+<link rel="modulepreload" href="mundos/gol.js">
+<link rel="modulepreload" href="mundos/tripla.js">
+<link rel="modulepreload" href="mundos/emdia.js">
+<link rel="modulepreload" href="mundos/trajetoria.js">
+<script>
+document.documentElement.classList.add("vivo");
+if (location.hash) document.documentElement.classList.add("direto");
+// Internet ruim: se um arquivo não chega, tenta a página de novo, até três vezes. Depois disso fica a versão sem movimento.
+let recarregando = false;
+addEventListener("error", (e) => {
+  // se o programa falhar antes do primeiro desenho, fica a versão sem movimento, com todo o texto
+  if (e.error && !document.querySelector("#palco.pintado")) return document.documentElement.classList.remove("vivo");
+  if (recarregando || !(e.target.tagName === "SCRIPT" || e.target.rel === "stylesheet")) return; // letra e ícone não valem uma recarga
+  const chave = "recargas " + location.pathname, vez = +(sessionStorage[chave] || 0) + 1;
+  if (vez > 3) return document.documentElement.classList.remove("vivo");
+  recarregando = true; sessionStorage[chave] = vez; setTimeout(() => location.reload(), vez * 300);
+}, true);
+</script>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="principal.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://arthurgoon.github.io/#site","url":"https://arthurgoon.github.io/","name":"Arthur Gon","inLanguage":"pt-BR"},
+{"@type":"ProfilePage","url":"https://arthurgoon.github.io/","name":"Arthur Gon, cientista de dados","isPartOf":{"@id":"https://arthurgoon.github.io/#site"},"mainEntity":{"@type":"Person","name":"Arthur Gon","jobTitle":"Cientista de dados","worksFor":{"@type":"Organization","name":"InstaCarro"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Federal de São Carlos","alternateName":"UFSCar","url":"https://www.ufscar.br/"},"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressCountry":"BR"},"email":"mailto:arthurp.gon@gmail.com","url":"https://arthurgoon.github.io/","image":"https://arthurgoon.github.io/cartao.jpg","knowsAbout":["Estatística","Análise de dados","Machine learning","IA generativa","Engenharia de dados","Inferência estatística","Regressão","Testes A/B","Séries temporais","Análise de sobrevivência","Estatística bayesiana"],"sameAs":["https://www.linkedin.com/in/arthurgon","https://github.com/ArthurGoon"]}}]}
+</script>
+</head>
+<body>
+<a class="pular" href="#hoje">Ir para o trabalho</a>
+<main>
+<div id="percurso">
+  <i class="parada" id="inicio"></i><i class="parada" id="vigil"></i><i class="parada" id="safra"></i><i class="parada" id="sobrevida"></i><i class="parada" id="claimcheck"></i><i class="parada" id="gol"></i><i class="parada" id="celulares"></i><i class="parada" id="nfl"></i><i class="parada" id="nba"></i><i class="parada" id="emdia"></i><i class="parada" id="trajetoria"></i>
+  <div id="palco" data-mundo="abertura">
+    <canvas id="tela" aria-hidden="true"></canvas>
+
+    <section class="cena abertura atual" aria-labelledby="t0">
+      <nav id="letras" aria-label="Os projetos, um em cada letra do nome">
+        <a href="#vigil">Vigil</a>
+        <a href="#safra">Safra</a>
+        <a href="#sobrevida">Sobrevida</a>
+        <a href="#claimcheck">ClaimCheck</a>
+        <a href="#gol"><span class="longo">Chance de gol</span><span class="curto" aria-hidden="true">Gol</span></a>
+        <a href="#celulares">Celulares</a>
+        <a href="#nfl">NFL</a>
+        <a href="#nba">NBA</a>
+        <a href="#emdia">Em Dia</a>
+      </nav>
+      <div class="quem">
+        <h1 id="t0">Arthur Gon</h1>
+        <p class="cargo">Cientista de dados<span class="com">, com Estatística na UFSCar</span></p>
+        <p class="frase">Hoje, na InstaCarro, respondo sozinho por mais de 7 produtos de dados e IA.</p>
+        <p class="trabalho"><a href="#hoje">O que faço na InstaCarro</a></p>
+        <p class="areas" role="group" aria-label="Acender os projetos de cada área"><button type="button" data-area="analise">Análise de dados</button> <button type="button" data-area="ml">Machine learning</button> <button type="button" data-area="ia">IA generativa</button> <button type="button" data-area="engenharia">Engenharia de dados</button></p>
+        <p class="legenda" id="legenda" aria-live="polite">Nove letras, nove projetos.</p>
+        <p class="ligacoes"><a href="#trajetoria">Trajetória</a> <a href="mailto:arthurp.gon@gmail.com">E-mail</a> <a href="https://www.linkedin.com/in/arthurgon">LinkedIn</a> <a href="https://github.com/ArthurGoon">GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="cena vigil" aria-labelledby="t1">
+      <div class="topo">
+        <h2 id="t1">Avisa quando a página muda.</h2>
+        <p class="oque">Você marca um trecho de qualquer site e o Vigil acompanha por você.</p>
+        <p class="achado so-vivo" id="v-fala" aria-live="polite">Toque no letreiro quando quiser.</p>
+        <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/Vigil/">Abrir o Vigil</a></p>
+      </div>
+      <button type="button" id="letreiro">Mudar o letreiro de Esgotado para À venda</button>
+    </section>
+
+    <section class="cena safra" aria-labelledby="t2">
+      <div class="topo">
+        <h2 id="t2">Quanto esta lavoura vai render?</h2>
+        <p class="oque">Uma rede neural lê o mapa do campo, a chuva e o manejo e prevê a colheita.</p>
+        <p class="achado so-vivo" id="s-dica">Aperte e arraste para abrir falhas.</p>
+        <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/safra-multimodal/">Abrir a Safra</a> <button type="button" id="replantar">Replantar</button> <button type="button" id="falhar" class="so-teclado">Abrir uma falha</button></p>
+      </div>
+      <p class="gigante"><span id="s-texto">Toneladas de milho por hectare,<br>campo sem falhas</span><output aria-live="off" id="s-numero">6,8</output><span class="pequena" id="s-fonte">Resposta da rede do projeto, com chuva e manejo fixos. No milho, o erro típico é de 0,53, medido em áreas fora do treino.</span></p>
+    </section>
+
+    <section class="cena sobrevida" aria-labelledby="t3">
+      <div class="topo">
+        <h2 id="t3">De cada 100 internados, quantos morrem?</h2>
+        <p class="oque">Modelos de risco para internações respiratórias graves. Treino em 2020 e 2021, teste em 2023 e 2024.</p>
+      </div>
+      <p class="gigante"><output aria-live="off" id="m-numero">24</output><span>em cada 100 morreram, <b id="m-texto">de 70 a 74 anos</b></span></p>
+      <label class="invisivel" for="idade">Faixa de idade</label>
+      <input class="so-teclado" type="range" id="idade" min="0" max="14" value="9">
+      <div class="pe">
+        <p class="achado">Rede neural e estatística clássica empataram. Usar dados mais recentes ajudou mais que trocar de modelo.</p>
+        <p class="nota">Mortes que aconteceram em até 28 dias, em 2023 e 2024. Não é ferramenta médica.</p>
+        <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/sobrevida/">Abrir a Sobrevida</a></p>
+      </div>
+    </section>
+
+    <section class="cena claimcheck" aria-labelledby="t4">
+      <div class="topo">
+        <h2 id="t4">O site afirma. A&nbsp;fonte confirma?</h2>
+        <p class="oque">A extensão busca o trecho na Wikipédia, um LLM responde e cita, e o código confere se a citação existe na fonte.</p>
+        <p class="achado">Em 160 frases novas, com resposta conhecida, acertou 128, errou 7 e deixou 25 em aberto.</p>
+        <p class="convite so-vivo">Risque uma frase.</p>
+        <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/ClaimCheck/">Abrir o ClaimCheck</a></p>
+      </div>
+      <div class="frases" role="group" aria-label="Risque uma frase para conferir">
+        <button type="button" data-veredito="nega"><span class="risco">A Segunda Guerra Mundial teve cerca de 45 milhões de mortos.</span><span class="carimbo" hidden><b>A fonte nega.</b> Foram de 60 a mais de 75 milhões.</span></button>
+        <button type="button" data-veredito="confirma"><span class="risco">Santos Dumont nasceu em Palmira em 20 de julho de 1873.</span><span class="carimbo" hidden><b>A fonte confirma.</b> Palmira hoje se chama Santos Dumont.</span></button>
+        <button type="button" data-veredito="falta"><span class="risco">A Fiocruz isolou o HIV pela primeira vez na América Latina.</span><span class="carimbo" hidden><b>Faltou prova.</b> A fonte cita o isolamento, não que foi o primeiro.</span></button>
+      </div>
+    </section>
+
+    <section class="cena gol" aria-labelledby="t5">
+      <div class="topo">
+        <h2 id="t5">Qualidade ou sorte?</h2>
+        <p class="oque">A chance de gol dos 3.068 chutes de duas Copas, sem pênaltis. O modelo não viu a partida que avalia.</p>
+      </div>
+      <div class="placar"><p><span>Mbappé fez</span><b>10</b></p><p class="so-vivo"><span id="g-vez">Nesta simulação</span><output id="g-numero" aria-live="polite">5</output></p></div>
+      <div class="pe">
+        <p class="achado">Nos mesmos 37 chutes, um finalizador médio faria 4,9 gols. Entre os jogadores das Copas, quase todo saldo cabe na sorte. Mbappé é a exceção.</p>
+        <p class="acoes"><button type="button" class="cheio" id="rejogar">Jogar de novo</button> <a class="abrir" href="https://arthurgoon.github.io/chance-de-gol/">Abrir Chance de gol</a></p>
+      </div>
+    </section>
+
+    <section class="cena tripla" aria-label="Celulares, NFL e NBA">
+      <article class="faixa celulares" aria-labelledby="t6">
+        <button type="button" class="aba" aria-controls="f0"><b>Celulares</b> <span>Ficha técnica ou marca?</span></button>
+        <div class="miolo" id="f0">
+          <h2 id="t6">Ficha técnica ou marca?</h2>
+          <p class="oque">Quanto cada marca cobra pela mesma ficha, em 915 versões de celulares e tablets.</p>
+          <p class="gigante"><output id="c-numero" aria-live="off">+79%</output><span id="c-texto">é quanto a Apple custa a mais que a média das 17 marcas, com a mesma ficha</span></p>
+          <label class="invisivel" for="marca">Marca</label><input class="so-teclado" type="range" id="marca" min="0" max="16" value="15">
+          <p class="achado">Só com a ficha, o modelo explica 80% da variação do preço. Só com a marca, 35%. <span class="so-vivo deslize">Deslize para trocar a marca.</span></p>
+          <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/preco-de-celulares/">Abrir Celulares</a></p>
+        </div>
+      </article>
+      <article class="faixa nfl" aria-labelledby="t7">
+        <button type="button" class="aba" aria-controls="f1"><b>NFL</b> <span>Quanto dura uma carreira?</span></button>
+        <div class="miolo" id="f1">
+          <h2 id="t7">Quanto dura uma carreira na NFL?</h2>
+          <p class="oque">Metade dos corredores sai em até 5 anos. Meu trabalho de conclusão mede, em 1.151 jogadores, o que acompanha a saída.</p>
+          <p class="gigante"><output id="n-numero" aria-live="polite">40</output><span id="n-texto">em 100 reservas que perderam 8 jogos ou mais deixaram a liga ao fim da temporada</span></p>
+          <p class="acoes escolha" role="group" aria-label="Quem"><button type="button" data-perfil="reserva" aria-pressed="true">Reserva</button> <button type="button" data-perfil="titular" aria-pressed="false">Titular</button> <a class="abrir" href="https://arthurgoon.github.io/carreira-nfl/">Abrir NFL</a></p>
+          <p class="nota">Só corredores: <span id="n-base">408 temporadas assim</span>, de 2012 a 2022. É associação, não&nbsp;causa.</p>
+        </div>
+      </article>
+      <article class="faixa nba" aria-labelledby="t8">
+        <button type="button" class="aba" aria-controls="f2"><b>NBA</b> <span>Ele ganha pelo que joga?</span></button>
+        <div class="miolo" id="f2">
+          <h2 id="t8">Ele ganha pelo que joga?</h2>
+          <p class="oque">Tyrese Haliburton, armador do Indiana, recebia 4,2 milhões de dólares por ano na temporada&nbsp;2022-23.</p>
+          <p class="gigante"><output id="b-numero" aria-live="polite">25,4</output><span id="b-texto">milhões por ano é o que o modelo estima para quem joga como ele</span></p>
+          <p class="achado" id="b-fim">O primeiro contrato é tabelado pela liga. Nos seguintes, em jogadores fora do treino, o erro mediano do modelo é de 34%.</p>
+          <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/salarios-nba/">Abrir NBA</a> <button type="button" class="so-teclado" id="arremessar">Arremessar</button></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="cena emdia" aria-labelledby="t12">
+      <div class="folha">
+        <div class="topo">
+          <h2 id="t12">Quanto do crédito rural está atrasado?</h2>
+          <p class="oque">O Em Dia é um agente de IA. Ele transforma a pergunta em consulta, e um código confere antes de rodar.</p>
+          <p class="achado">Eram R$ 0,49 em janeiro de 2023.</p>
+          <p class="acoes"><a class="abrir" href="https://arthurgoon.github.io/em-dia/">Abrir o Em Dia</a></p>
+        </div>
+        <div class="lado">
+          <p class="gigante"><span class="valor"><small>R$</small><output id="e-numero" aria-live="off">8,75</output></span><span>de cada R$ 100 emprestados no campo <span class="parte">estavam atrasados em <b id="e-mes">outubro de 2026</b></span></span></p>
+          <p class="nota">Pessoas físicas, atraso de mais de 90 dias. Parte da alta desde 2025 vem de uma regra contábil nova.</p>
+        </div>
+      </div>
+      <p class="chave so-vivo"><span>Cada barra é R$ 1.</span> <span>As vermelhas atrasaram.</span> <span>Arraste o mês.</span></p>
+      <label class="invisivel" for="mes">Mês</label>
+      <input class="so-teclado" type="range" id="mes" min="0" max="45" value="45" aria-valuetext="outubro de 2026: R$ 8,75 em cada R$ 100">
+    </section>
+
+    <section class="cena trajetoria" aria-labelledby="t9">
+      <div class="topo">
+        <p class="cargo">Sou cientista de dados na InstaCarro</p>
+        <h2 id="t9">Do dado bruto ao modelo no ar</h2>
+      </div>
+      <ol class="passos">
+        <li><button type="button" data-passo="0"><b>Outubro de 2025</b> Entrei como estagiário e montei dashboards para o time de produto.</button></li>
+        <li><button type="button" data-passo="1"><b>Em seguida</b> Assumi um modelo e melhorei o resultado.</button></li>
+        <li><button type="button" data-passo="2"><b>Junho de 2026</b> Virei cientista de dados e passei a cuidar de produtos inteiros.</button></li>
+      </ol>
+      <ul class="oficio">
+        <li><h3>Engenharia de dados</h3><p>Pipelines, ETL, APIs e monitoramento. Python, PySpark, Databricks, Airflow, Docker, AWS.</p></li>
+        <li><h3>Análise de dados</h3><p>Indicadores, funil, dashboards e testes A/B. SQL, Power BI, Metabase, Excel.</p></li>
+        <li><h3>Machine learning</h3><p>Previsão, classificação e segmentação. Scikit-Learn, XGBoost, PyTorch, MLflow.</p></li>
+        <li><h3>IA generativa</h3><p>Agentes, RAG e automações com LLMs. LangChain, LangGraph, n8n.</p></li>
+      </ul>
+      <div class="base"><h3>Estatística na UFSCar, 2022 a 2026</h3><p>Inferência, regressão, testes A/B, séries temporais, sobrevivência e bayesiana, entre outros.</p></div>
+    </section>
+
+    <nav id="nome" aria-label="Arthur Gon: ir para">
+      <a href="#vigil" data-nome="Vigil" aria-label="Vigil">A</a><a href="#safra" data-nome="Safra" aria-label="Safra">R</a><a href="#sobrevida" data-nome="Sobrevida" aria-label="Sobrevida">T</a><a href="#claimcheck" data-nome="ClaimCheck" aria-label="ClaimCheck">H</a><a href="#gol" data-nome="Chance de gol" aria-label="Chance de gol">U</a><a href="#celulares" data-nome="Celulares" aria-label="Celulares">R</a><a href="#nfl" data-nome="NFL" aria-label="NFL">G</a><a href="#nba" data-nome="NBA" aria-label="NBA">O</a><a href="#emdia" data-nome="Em Dia" aria-label="Em Dia">N</a><a href="#trajetoria">Trajetória</a>
+    </nav>
+  </div>
+</div>
+<script>
+// Quem chega por um endereço como #gol já lê o título da cena, antes de o programa montar o palco
+{
+  const id = location.hash.slice(1), faixa = document.querySelector(`.faixa.${CSS.escape(id || "0")}`), cena = faixa?.closest(".cena") ?? document.querySelector(`.cena.${CSS.escape(id || "0")}`);
+  if (cena) {
+    document.querySelector(".cena.atual").classList.remove("atual");
+    cena.classList.add("atual"); faixa?.classList.add("aberta");
+    document.getElementById("palco").dataset.mundo = faixa ? "tripla" : id;
+  }
+  document.documentElement.classList.remove("direto");
+}
+</script>
+
+<section id="hoje" aria-labelledby="t10">
+  <h2 id="t10">O que faço na InstaCarro</h2>
+  <ul class="feitos">
+    <li>Desenvolvo <b>modelos de machine learning</b> e confirmo o ganho em teste A/B.</li>
+    <li>Coloco os modelos <b>no ar por API</b> e automatizei o retreinamento com PySpark, Databricks, MLflow e Docker.</li>
+    <li>Criei um <b>monitoramento diário</b> que detecta anomalias e usa um LLM para explicar ao time o que mudou.</li>
+    <li>Monto <b>dashboards e análises de funil</b> com SQL e Metabase.</li>
+    <li>Crio <b>produtos de automação</b>, da ideia ao lançamento.</li>
+  </ul>
+</section>
+
+<section id="projetos" aria-labelledby="t11">
+  <h2 id="t11">Os nove projetos</h2>
+  <ul class="lista">
+    <li><h3>Vigil</h3><p>Avisa quando um trecho de uma página muda.</p><p class="ir"><a href="https://arthurgoon.github.io/Vigil/" aria-label="Abrir Vigil">Abrir</a> <a href="https://github.com/ArthurGoon/Vigil" aria-label="Código do Vigil">Código</a></p></li>
+    <li><h3>Safra</h3><p>Rede neural que prevê a colheita com mapa, chuva e manejo.</p><p class="ir"><a href="https://arthurgoon.github.io/safra-multimodal/" aria-label="Abrir Safra">Abrir</a> <a href="https://github.com/ArthurGoon/safra-multimodal" aria-label="Código da Safra">Código</a></p></li>
+    <li><h3>Sobrevida</h3><p>Redes neurais contra a estatística clássica no risco de morte.</p><p class="ir"><a href="https://arthurgoon.github.io/sobrevida/" aria-label="Abrir Sobrevida">Abrir</a> <a href="https://github.com/ArthurGoon/sobrevida" aria-label="Código da Sobrevida">Código</a></p></li>
+    <li><h3>ClaimCheck</h3><p>Confere na Wikipédia o que a página afirma.</p><p class="ir"><a href="https://arthurgoon.github.io/ClaimCheck/" aria-label="Abrir ClaimCheck">Abrir</a> <a href="https://github.com/ArthurGoon/ClaimCheck" aria-label="Código do ClaimCheck">Código</a></p></li>
+    <li><h3>Chance de gol</h3><p>O que faz um chute de Copa virar gol.</p><p class="ir"><a href="https://arthurgoon.github.io/chance-de-gol/" aria-label="Abrir Chance de gol">Abrir</a> <a href="https://github.com/ArthurGoon/chance-de-gol" aria-label="Código de Chance de gol">Código</a></p></li>
+    <li><h3>Celulares</h3><p>Quanto do preço é ficha técnica e quanto é marca.</p><p class="ir"><a href="https://arthurgoon.github.io/preco-de-celulares/" aria-label="Abrir Celulares">Abrir</a> <a href="https://github.com/ArthurGoon/preco-de-celulares" aria-label="Código de Celulares">Código</a></p></li>
+    <li><h3>NFL</h3><p>O que acompanha o fim de uma carreira.</p><p class="ir"><a href="https://arthurgoon.github.io/carreira-nfl/" aria-label="Abrir NFL">Abrir</a> <a href="https://github.com/ArthurGoon/carreira-nfl" aria-label="Código da NFL">Código</a></p></li>
+    <li><h3>NBA</h3><p>O que explica o salário de um jogador.</p><p class="ir"><a href="https://arthurgoon.github.io/salarios-nba/" aria-label="Abrir NBA">Abrir</a> <a href="https://github.com/ArthurGoon/salarios-nba" aria-label="Código da NBA">Código</a></p></li>
+    <li><h3>Em Dia</h3><p>Agente de IA que responde sobre crédito com dados do Banco Central.</p><p class="ir"><a href="https://arthurgoon.github.io/em-dia/" aria-label="Abrir Em Dia">Abrir</a> <a href="https://github.com/ArthurGoon/em-dia" aria-label="Código do Em Dia">Código</a></p></li>
+  </ul>
+</section>
+</main>
+
+<footer id="contato">
+  <canvas id="assinatura" aria-hidden="true"></canvas>
+  <h2 class="invisivel">Contato</h2>
+  <p class="email"><a href="mailto:arthurp.gon@gmail.com">arthurp.gon@gmail.com</a> <button type="button" id="copiar" hidden>Copiar</button></p>
+  <p class="outros"><a href="https://www.linkedin.com/in/arthurgon">linkedin.com/in/arthurgon</a> <a href="https://github.com/ArthurGoon">github.com/ArthurGoon</a> <span>São Paulo</span></p>
+  <p class="fontes">Dados dos projetos: SIVEP-Gripe (Ministério da Saúde), SCR.data (Banco Central, ODbL), StatsBomb, Wikipédia (CC BY-SA). As fontes de cada um estão no código.</p>
+</footer>
+</body>
+</html>

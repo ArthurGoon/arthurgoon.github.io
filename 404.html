@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada, Arthur Gon</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1813">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Titulo;src:url(/fontes/titulo.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Texto;src:url(/fontes/texto.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#2b1813;color:#fff3e0;font:20px/1.4 Texto,Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(18px,4vw,60px)}
+.numero{display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(2px,.45vw,7px);width:min(100%,88vh)}
+.numero i{aspect-ratio:.86;background:#4b2c21}.numero i.a{background:#ffb62e}
+h1{font:700 clamp(40px,6.4vw,92px)/.94 Titulo,"Arial Narrow",Arial,sans-serif;letter-spacing:-.022em}
+a{display:inline-block;background:#fff3e0;color:#1c0f0c;font-weight:700;text-decoration:none;padding:12px 18px}
+a:focus-visible{outline:3px solid #ffb62e;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="numero" aria-hidden="true"></div>
+<h1>Esta janela está apagada.</h1>
+<p>A página que você procura não existe ou mudou de lugar.</p>
+<p><a href="/">Voltar para Arthur Gon</a></p>
+<script>
+// 404 em janelas acesas, como as do Vigil
+const quatro = ["10010", "10010", "10010", "11111", "00010", "00010", "00010"], zero = ["01110", "10001", "10001", "10001", "10001", "10001", "01110"];
+const quadro = document.querySelector(".numero");
+for (let l = 0; l < 7; l++) for (const ponto of `${quatro[l]}0${zero[l]}0${quatro[l]}`) { const i = document.createElement("i"); if (ponto === "1") i.className = "a"; quadro.append(i); }
+</script>
+</body>
+</html>
