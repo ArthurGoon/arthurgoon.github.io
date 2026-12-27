@@ -69,8 +69,9 @@ export class Palco {
     this.estreito = w <= 760;
     this.deitado = h < 520 && w > h;
     this.baixo = !this.estreito && !this.deitado && h <= 760; // notebook comum, já sem a barra do navegador
-    this.N = this.estreito || this.deitado ? 1500 : 4000;
-    this.densidade = Math.min(devicePixelRatio || 1, this.estreito ? 2 : 1.5, this.lerda ? 1 : 9);
+    this.N = this.estreito || this.deitado ? 2600 : 4000;
+    this.nitida = Math.min(devicePixelRatio || 1, this.estreito || this.deitado ? 3 : 1.5);
+    this.densidade = this.nitida;
     this.pintor.tamanho(w, h, this.densidade);
     let y = 0;
     this.inicios = this.mundos.map((m) => { const de = y; y += m.rolagem * h; return de; });
@@ -146,7 +147,7 @@ export class Palco {
     if (this.sujeira) this.desenhar();
     if (vivo && this.anterior && bruto < 250) this.vigiarRitmo(bruto);
     this.anterior = vivo ? agora : 0;
-    if (vivo) this.pedir(); else this.adiantar();
+    if (vivo) { clearTimeout(this.afina); this.pedir(); } else { this.afinar(); this.adiantar(); }
   }
 
   /** `real` é o tempo sem corte: a passagem dura o mesmo em máquina lenta, só com menos quadros. */
@@ -182,10 +183,18 @@ export class Palco {
   /** Máquina lenta: menos pontos por quadro, mesma cena. */
   vigiarRitmo(ms) {
     this.lentos = ms > 26 ? this.lentos + 1 : Math.max(0, this.lentos - 0.5);
-    if (this.lentos < 20 || this.densidade <= 1) return;
-    this.lerda = true; this.lentos = 0; this.densidade = 1;
-    this.pintor.tamanho(this.W, this.H, 1);
-    this.sujar();
+    const piso = Math.min(this.nitida, this.estreito || this.deitado ? 2 : 1); // no celular, abaixo de 2 a forma vira borrão
+    if (this.lentos < 12 || this.densidade <= piso) return;
+    this.lentos = 0;
+    this.mudarNitidez(Math.max(piso, this.densidade - 1));
+  }
+
+  mudarNitidez(d) { this.densidade = d; this.pintor.tamanho(this.W, this.H, d); this.sujar(); }
+
+  /** Parou de se mexer: a cena volta à nitidez cheia da tela, que é quando a pessoa lê. */
+  afinar() {
+    clearTimeout(this.afina);
+    if (this.densidade < this.nitida) this.afina = setTimeout(() => { if (!this.passagem && !this.pedido) this.mudarNitidez(this.nitida); }, 180);
   }
 
   /** O título que sai some antes da virada, e o que entra aparece em 0,26 s, ou 0,36 s na volta, quando a virada chega ao texto por último: o prazo é da transição no estilo, não do desenho. */
@@ -313,8 +322,9 @@ export class Palco {
       this.pedir();
     };
     palco.addEventListener("pointerdown", (ev) => {
-      if (ev.button || ev.target.closest("a, button, input")) return;
-      if (ev.pointerType === "mouse") { apertada = true; agir(ev, "aperta"); } else dedo = { x: ev.clientX, y: ev.clientY, vale: false };
+      const letra = ev.pointerType !== "mouse" && ev.target.closest("#letras a");
+      if (ev.button || (!letra && ev.target.closest("a, button, input"))) return;
+      if (ev.pointerType === "mouse") { apertada = true; agir(ev, "aperta"); } else dedo = { x: ev.clientX, y: ev.clientY, vale: false, letra };
     });
     palco.addEventListener("pointermove", (ev) => {
       if (ev.pointerType === "mouse") return agir(ev, apertada && ev.buttons ? "arrasta" : "passa");
@@ -330,7 +340,8 @@ export class Palco {
     palco.addEventListener("pointerup", (ev) => {
       if (ev.pointerType === "mouse") { if (apertada) agir(ev, "solta"); apertada = false; return; }
       if (!dedo) return;
-      if (!dedo.vale) agir(ev, "aperta");
+      if (dedo.letra) this.arrastou = dedo.vale ? performance.now() : 0; // quem passou o dedo queria ver, não abrir
+      else if (!dedo.vale) agir(ev, "aperta");
       dedo = null;
       agir(ev, "solta");
     });

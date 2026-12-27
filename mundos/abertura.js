@@ -49,15 +49,16 @@ export default function abertura(palco) {
     blocos = dividir();
     folga = pequeno ? 6 : 14;
     // o maior tamanho de célula que ainda cabe na população
-    for (let lado = pequeno ? 5 : 8; ; lado += 0.2) {
+    for (let lado = pequeno ? 4.6 : 8; ; lado += 0.2) {
       for (const b of blocos) { b.C = Math.max(9, Math.round((b.w - folga * 2) / lado)); b.R = Math.round((b.h - rodape - folga) / (lado * 1.24)); }
       if (blocos.reduce((s, b) => s + b.C * b.R, 0) <= N) break;
     }
     const vagas = [];
     blocos.forEach((b, k) => {
-      const ch = (b.h - rodape - folga) / b.R, cw = (b.w - folga * 2) / b.C, s = b.C * (b.letra === "N" ? 0.25 : 0.29), q = s * cw / ch * 0.92;
+      const ch = (b.h - rodape - folga) / b.R, cw = (b.w - folga * 2) / b.C, s = b.C * (b.letra === "N" ? 0.25 : pequeno ? 0.27 : 0.29), q = s * cw / ch * 0.92;
       for (let r = 0; r < b.R; r++) for (let c = 0; c < b.C; c++) {
         const sim = naLetra(b.letra, c + 0.5, r + 0.5, b.C, b.R, s, q);
+        if (pequeno && !sim && b.letra !== "N") continue; // no celular o fundo fica liso, para a letra se ler
         vagas.push({ k, sim, u: (c + 0.5) / b.C, t: TAMANHO[k]?.(vagas.length) ?? 1, x: b.x + folga + (c + 0.5) * cw, y: b.y + folga + (r + 0.5) * ch, w: b.letra === "N" ? cw * LISTRA[c % LISTRA.length] : cw, estica: b.letra === "N", h: ch * ALTURA[k], sprite: sim ? b.sim : b.nao });
       }
     });
@@ -131,7 +132,7 @@ export default function abertura(palco) {
     blocos.forEach((b, i) => p.retangulo(faixas[i].x, b.y, faixas[i].w, b.h, b.cor));
   }
 
-  const convite = () => innerWidth < 350 ? "Toque em uma letra." : (matchMedia("(hover: hover)").matches ? "Nove letras, nove projetos. Passe a mão." : "Nove letras, nove projetos. Toque em uma.");
+  const convite = () => innerWidth < 350 ? "Toque em uma letra." : (matchMedia("(hover: hover)").matches ? "Nove letras, nove projetos. Passe a mão." : "Passe o dedo pelas letras ou toque.");
   // no celular a legenda tem uma linha só: fica a pergunta, e o nome já está na letra acesa
   const falaDe = ({ fala }) => { const p = palco.estreito ? fala.slice(fala.indexOf(": ") + 2) : fala; return p[0].toUpperCase() + p.slice(1); };
   // a mão de demonstração acende as letras, mas no celular a fala só aparece para quem toca

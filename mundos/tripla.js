@@ -51,11 +51,11 @@ export default function tripla(palco) {
   }
   document.querySelectorAll("[data-perfil]").forEach((b) => b.addEventListener("click", () => trocarElenco(b.dataset.perfil)));
 
-  // ---------- NBA: o palpite é a altura do arremesso, em milhões de dólares ----------
-  const { ganha, vale } = D.haliburton, TETO = 50, bola = { t: -1, palpite: null, revelado: 0 };
-  function arremessar(milhoes) { Object.assign(bola, { palpite: faixa(milhoes, 0, 48), t: 0, revelado: 0 }); escrever($("#b-numero"), "?"); escrever($("#b-texto"), "Toque na altura do seu palpite."); palco.pedir(); }
-  function convidar() { if (bola.palpite === null) setTimeout(() => { if (aberta === 2 && palco.mundo === eu && bola.palpite === null) arremessar(12); }, palco.calmo ? 0 : 1100); }
-  $("#arremessar").addEventListener("click", () => arremessar(5 + 35 * Math.random()));
+  // ---------- NBA: cada bola é 1 milhão de dólares; em cima o que ele recebia, embaixo o que o modelo estima ----------
+  const { ganha, vale } = D.haliburton, bola = { t: -1 }, CONTA = 1500;
+  const contar = () => { bola.t = palco.calmo ? CONTA : 0; palco.pedir(); };
+  function convidar() { if (bola.t < 0) setTimeout(() => { if (aberta === 2 && palco.mundo === eu && bola.t < 0) contar(); }, palco.calmo ? 0 : 350); }
+  $("#arremessar").addEventListener("click", contar);
 
   // ---------- onde ficam as marcas dentro de cada faixa aberta ----------
   function montar() {
@@ -69,7 +69,7 @@ export default function tripla(palco) {
     const seco = [], topos = folhas.map((e, i) => { const q = Math.max(alto * (estreito ? 0.5 : deitado ? 0.5 : baixo ? 0.59 : 0.55), Math.max(...[...e.children].map((f) => lugarDe(f).y1)) - lugarDe(e).y0 + (i === 0 ? 26 : 14)); seco[i] = base - q < 84; return seco[i] ? base - 12 : q; });
     medida = { larg, alto, m, topos, base, seco };
     // pilha de aparelhos: a linha marca a média, 100
-    const cols = estreito ? 20 : 25, cw = (larg - m * 2) / cols, ch = (base - topos[0]) / (200 / cols);
+    const cols = 25, cw = (larg - m * 2) / cols, ch = (base - topos[0]) / (200 / cols);
     for (let i = 0; i < 200; i++) { const r = Math.floor(i / cols), x = m + (i % cols + 0.5) * cw, y = base - (r + 0.5) * ch; vagas.push({ f: 0, i, a: x, b: y, w: Math.min(cw * 0.92, ch * 0.56), h: Math.min(ch * 0.96, cw * 1.6), sprite: "ficha" }); }
     medida.media = base - 100 / cols * ch;
     // cem corredores em formação
@@ -77,13 +77,17 @@ export default function tripla(palco) {
     const sorte = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => acaso(a + 200) - acaso(b + 200)), vez = [];
     sorte.forEach((q, n) => { vez[q] = n; });
     for (let i = 0; i < 100; i++) vagas.push({ f: 1, i: vez[i], a: m + (i % c2 + 0.5) * w2, b: topos[1] + (estreito ? 0 : 14) + (Math.floor(i / c2) + 0.5) * h2 * 0.97, w: x2, h: x2, sprite: "campo" });
-    // os salários da liga, cada um na sua altura
-    const alturaDe = (v) => medida.base - (medida.base - medida.topos[2] + (estreito || deitado || baixo ? 0 : 60)) * v / TETO;
-    medida.alturaDe = alturaDe;
-    const cheio = {}, r = estreito ? 8 : 13;
-    [...D.salarios].sort((a, b) => a - b).forEach((v, i) => { const y = Math.round(alturaDe(v) / (r * 0.86)), k = (cheio[y] = (cheio[y] ?? -1) + 1), por = Math.floor((larg * 0.42) / r); if (k < por * 1) vagas.push({ f: 2, liga: true, a: m + larg * 0.04 + (k + 0.5) * r, b: y * r * 0.86, w: r * 0.9, h: r * 0.9, sprite: "aro", z: 0 }); });
-    vagas.push({ f: 2, heroi: true, a: larg * 0.62, b: alturaDe(ganha), w: estreito || deitado ? 40 : 74, h: estreito || deitado ? 40 : 74, sprite: "cesta" });
-    for (const v of vagas) { const p = faixas[v.f].p; v.x = estreito ? v.a : p + v.a; v.y = estreito ? p + v.b : v.b; v.z = v.heroi ? 1e5 : v.z ?? v.y; }
+    // as duas fileiras de bolas, com o nome de cada uma em cima
+    const rot = estreito || deitado ? 25 : 34, espaco = estreito || deitado ? 8 : 18, livre = base + (estreito ? 22 : 30) - topos[2] - rot * 2 - espaco;
+    // quantas bolas por linha deixam cada uma do maior tamanho possível
+    const linhasDe = (c) => Math.ceil(Math.ceil(ganha) / c) + Math.ceil(Math.ceil(vale) / c), ladoDe = (c) => Math.min((larg - m * 2) / c, livre / linhasDe(c));
+    let c3 = 6; for (let c = 7; c <= 26; c++) if (ladoDe(c) > ladoDe(c3)) c3 = c;
+    const lado = ladoDe(c3), altura1 = Math.ceil(Math.ceil(ganha) / c3) * lado;
+    medida.nba = { rot, y1: topos[2] + rot / 2, y2: topos[2] + rot + altura1 + espaco + rot / 2 };
+    const fileira = (n, y, de) => { for (let i = 0; i < Math.ceil(n); i++) { const parte = Math.sqrt(Math.min(1, n - i)); vagas.push({ f: 2, n: de + i, a: m + (i % c3 + 0.5) * lado, b: y + (Math.floor(i / c3) + 0.5) * lado, w: lado * 0.92 * parte, h: lado * 0.92 * parte, sprite: "cesta" }); } };
+    fileira(ganha, medida.nba.y1 + rot / 2, 0); fileira(vale, medida.nba.y2 + rot / 2, Math.ceil(ganha));
+    medida.bolas = Math.ceil(ganha) + Math.ceil(vale);
+    for (const v of vagas) { const p = faixas[v.f].p; v.x = estreito ? v.a : p + v.a; v.y = estreito ? p + v.b : v.b; v.z ??= v.y; }
     colocar();
     return vagas;
   }
@@ -111,23 +115,17 @@ export default function tripla(palco) {
       elenco.foi.forEach((q, i) => { const quer = i < n ? 1 : 0; if (q !== quer) { elenco.foi[i] = palco.calmo ? quer : quer ? Math.min(1, q + dt / (700 + i * 12)) : Math.max(0, q - dt / 500); andou = true; } });
       if (andou) limpar(1);
     }
-    if (bola.t >= 0 && bola.t < 1) { bola.t = palco.calmo ? 1 : Math.min(1, bola.t + dt / 850); limpar(2); if (bola.t === 1) escrever($("#b-texto"), `Seu palpite: ${virgula(bola.palpite)} milhões`); }
-    else if (bola.t === 1 && bola.revelado < 1) {
-      bola.revelado = palco.calmo ? 1 : Math.min(1, bola.revelado + dt / 900); limpar(2);
-      if (bola.revelado === 1) { escrever($("#b-numero"), virgula(vale)); escrever($("#b-texto"), "milhões por ano é o que o modelo estima para quem joga como ele"); }
-    }
+    if (bola.t >= 0 && bola.t < CONTA) { bola.t = Math.min(CONTA, bola.t + dt); limpar(2); }
     return vivo;
   }
 
   function chao(p) {
     const { W, H, estreito } = palco;
     faixas.forEach((f, i) => { if (estreito) p.retangulo(0, f.p, W, f.t + 1, CORES[i]); else p.retangulo(f.p, 0, f.t + 1, H, CORES[i]); });
-    const { m, topos, base, larg, alturaDe, seco } = medida, topo = topos[1], dentro = (i, x, y, w, h, cor) => { const f = faixas[i], d = p.d; if (estreito) { const y1 = Math.min(f.t, y + h); if (y1 > y) p.retangulo(x, f.p + y, w, y1 - y, cor); } else { const x1 = Math.min(f.t, x + w); if (x1 > x) p.retangulo(f.p + x, y, x1 - x, h, cor); } };
+    const { m, topos, base, larg, seco } = medida, topo = topos[1], dentro = (i, x, y, w, h, cor) => { const f = faixas[i], d = p.d; if (estreito) { const y1 = Math.min(f.t, y + h); if (y1 > y) p.retangulo(x, f.p + y, w, y1 - y, cor); } else { const x1 = Math.min(f.t, x + w); if (x1 > x) p.retangulo(f.p + x, y, x1 - x, h, cor); } };
     // jardas do campo e a boca do túnel
     if (!seco[1]) for (let k = 0; k <= 10; k++) dentro(1, m + (larg * 0.86 - m) * k / 10 - 1.5, topo + 6, 3, base - topo + 12, "#fbd367");
     if (!seco[1]) dentro(1, larg * 0.9, topo + 6, larg * 0.1, base - topo + 12, "#3a1b0c");
-    // linha dos milhões, de dez em dez
-    if (!seco[2]) for (let v = 0; v <= 40; v += 10) dentro(2, m, alturaDe(v) - 1, larg - m * 2, 2, "#86c6b2");
   }
 
   function estilo(v, i, e) {
@@ -136,11 +134,10 @@ export default function tripla(palco) {
     let a = v.a, b = v.b;
     if (v.f === 0) { const q = faixa(aparelhos.pilha - v.i); if (!q) { e.sprite = v.i < 100 ? "base" : ""; } else { e.sprite = "ficha"; e.ex = e.ey = 0.4 + 0.6 * q; } if (e.sprite === "base") e.ex = e.ey = 0.8; }
     if (v.f === 1) { const q = elenco.foi[v.i]; if (q) { a += (medida.larg * 1.06 - a) * q * q; b += Math.sin(q * 26 + v.i) * 5 * (1 - q); if (q === 1) { a = v.a; b = v.b; e.sprite = "giz"; } } }
-    if (v.heroi) {
-      const { larg, base, alturaDe } = medida;
-      if (bola.t < 0) { a = larg * 0.62; b = base - v.h / 2; }
-      else if (bola.t < 1) { const q = bola.t, fim = alturaDe(bola.palpite); a = larg * (0.44 + 0.3 * q); b = (base - v.h / 2) * (1 - q) + fim * q - Math.sin(Math.PI * q) * 90; }
-      else { const de = alturaDe(bola.palpite), ate = alturaDe(ganha) - v.h / 2, q = bola.revelado, queda = q < 0.55 ? (q / 0.55) ** 2 : 1 - 0.18 * Math.sin((q - 0.55) / 0.45 * Math.PI); a = larg * 0.74; b = de + (Math.max(de, ate) === ate ? (ate - de) * queda : (ate - de) * Math.min(1, q * 1.4)); }
+    if (v.f === 2) { // as bolas entram uma a uma, com um quique
+      const q = faixa((bola.t - v.n / medida.bolas * (CONTA - 260)) / 260);
+      if (!q) { e.sprite = ""; return; }
+      e.ex = e.ey = q < 0.7 ? q / 0.7 * 1.12 : 1.12 - 0.12 * (q - 0.7) / 0.3;
     }
     const limite = palco.estreito ? b : a;
     if (limite > f.t - v.w * 0.4 || limite < 0) { e.sprite = ""; return; }
@@ -148,7 +145,7 @@ export default function tripla(palco) {
   }
 
   function escritos(c) {
-    const { estreito } = palco, { m, base, larg, media, alturaDe, seco } = medida, f = faixas[aberta], ox = estreito ? 0 : f.p, oy = estreito ? f.p : 0, corpo = estreito ? 16 : 18;
+    const { estreito } = palco, { m, base, larg, media, seco } = medida, f = faixas[aberta], ox = estreito ? 0 : f.p, oy = estreito ? f.p : 0, corpo = estreito ? 16 : 18;
     if (f.t < tamanhoDe(aberta) * 0.97) return;
     c.save(); c.beginPath(); if (estreito) c.rect(0, f.p, larg, f.t); else c.rect(f.p, 0, f.t, palco.H); c.clip();
     c.font = `700 ${corpo}px Texto, Arial, sans-serif`; c.textBaseline = "middle"; c.textAlign = "left"; c.fillStyle = "#2a120a";
@@ -160,16 +157,8 @@ export default function tripla(palco) {
     }
     if (aberta === 1 && !seco[1]) { c.textAlign = "center"; c.fillStyle = "#fbd367"; c.save(); c.translate(ox + larg * 0.95, oy + (medida.topos[1] + base) / 2); c.rotate(-Math.PI / 2); c.fillText("fora da liga", 0, 0); c.restore(); }
     if (aberta === 2 && !seco[2]) {
-      c.fillStyle = "#1c4b3e"; c.textAlign = "right";
-      for (let v = 10; v <= 40; v += 10) c.fillText(v === 40 ? "40 milhões" : v, ox + larg - m, oy + alturaDe(v) - 13);
-      c.textAlign = "left"; c.fillText("toda a liga", ox + m, oy + base + 20);
-      if (bola.t === 1) etiqueta(c, `palpite ${virgula(bola.palpite, 0)}`, ox + larg * 0.55, oy + alturaDe(bola.palpite), "#1c4b3e", "#eafff8", 1e5, corpo);
-      if (bola.revelado > 0.5) {
-        const y = oy + alturaDe(vale), x = ox + larg * 0.74, l = estreito || palco.deitado ? 62 : 104;
-        c.strokeStyle = "#e0301e"; c.lineWidth = estreito ? 6 : 10; c.beginPath(); c.ellipse(x, y, l / 2, l * 0.13, 0, 0, 7); c.stroke();
-        c.strokeStyle = "#fffdf5"; c.lineWidth = 3; c.beginPath(); for (let k = -3; k <= 3; k++) { c.moveTo(x + k * l * 0.15, y + l * 0.12); c.lineTo(x + k * l * 0.09, y + l * 0.55); } c.stroke();
-      }
-      if (bola.revelado === 1) etiqueta(c, `ele, ${virgula(ganha)}`, ox + larg * 0.74 + (estreito ? 62 : 98), oy + alturaDe(ganha) - (estreito ? 14 : 24), "#1c0f0c", "#fff3e0", ox + larg - 4, corpo);
+      c.fillStyle = "#1c0f0c"; c.fillText(`Recebia: ${virgula(ganha)} milhões`, ox + m, oy + medida.nba.y1);
+      c.fillText(`Jogava como quem ganha: ${virgula(vale)} milhões`, ox + m, oy + medida.nba.y2);
     }
     c.restore();
   }
@@ -183,11 +172,10 @@ export default function tripla(palco) {
     if (b < topos[i] - (palco.estreito ? 8 : 40)) return "";
     if (i === 0) { trocarMarca(Math.floor((a - m) / (larg - m * 2) * marcas.length)); return "ew-resize"; }
     if (i === 1 && gesto === "aperta") trocarElenco(elenco.quem === "reserva" ? "titular" : "reserva");
-    if (i === 2 && gesto === "aperta") arremessar((base - b) / (base - medida.alturaDe(TETO)) * TETO);
+    if (i === 2 && gesto === "aperta") contar();
     return "pointer";
   }
 
-  escrever($("#b-numero"), "?"); escrever($("#b-texto"), "Toque na altura do seu palpite.");
   artigos.forEach((e, i) => e.querySelector(".aba").addEventListener("click", () => abrir(i)));
   artigos.forEach((e, k) => { e.classList.toggle("aberta", !k); folhas[k].inert = k > 0; });
 

@@ -27,6 +27,7 @@ palco.aoTrocar = (k) => {
 for (const e of document.querySelectorAll("#letras a, #nome a, .ligacoes a[href='#trajetoria']")) e.addEventListener("click", (ev) => {
   if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
   ev.preventDefault();
+  if (performance.now() - (palco.arrastou || -1e4) < 400) return;
   trio.escolher(e.hash.slice(1));
   $(e.hash).scrollIntoView({ behavior: "instant" });
   palco.ir();
