@@ -11,7 +11,7 @@ export default function safra(palco) {
   let campo, caiu, falhas = [], mostrado = INTEIRO, quer = INTEIRO, visto = false, demonstrando = false;
   const responder = (colheita) => { quer = colheita; palco.pedir(); };
   // sem a rede, o número volta a ser a média da base, e o texto diz isso
-  const rede = new Rede(responder, () => { rede.muda = true; escrever(fonte, "Média dos talhões da base com esse número de falhas."); prever(); });
+  const rede = new Rede(responder, () => { rede.muda = true; escrever(fonte, "Média das áreas da base com esse número de falhas."); prever(); });
 
   /** Fileiras de milho em perspectiva. A altura de cada pé é a colheita média de um décimo dos talhões. */
   function montar() {

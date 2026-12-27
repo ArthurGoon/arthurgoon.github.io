@@ -378,3 +378,5 @@ h1{font-size:clamp(46px,6.4vw,100px)}
 /* Trajetória no celular: cada área ocupa o que precisa, sem cortar a última */
 @media (max-width:760px){.vivo .oficio{grid-template-rows:repeat(4,auto);align-content:space-between;padding:8px 0 14px}}
 @media (max-width:760px) and (max-height:680px){.vivo .celulares .oque{display:none}.vivo .oficio{left:calc(27vw + 34px);right:8px}.vivo .oficio h3{font-size:21px}.vivo .oficio p{line-height:1.2;margin-top:2px}}
+
+@media (max-width:340px){.vivo .trajetoria .cargo{font-size:14.5px;letter-spacing:-.02em}}
